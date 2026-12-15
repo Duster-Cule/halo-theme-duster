@@ -68,8 +68,11 @@
       </div>
     </section>
   </th:block>
-  <th:block th:fragment="enable_music_player(music_data)">
-    <th:block th:if="${music_data.music_id != ''}">
+  <th:block
+    th:fragment="enable_music_player(music_data)"
+    th:with="api=${#strings.trim(music_data?.music_api ?: '')}, playlistId=${#strings.trim(music_data?.music_id ?: '')}"
+  >
+    <th:block th:if="${api matches '(https?://|/)[^/?#\s][^?#\s]*' and playlistId matches '[0-9]+'}">
       <section class="joe_aside__item timelife">
         <div class="joe_aside__item-title">
           <i class="joe-font joe-icon-yinfu"></i>
@@ -78,9 +81,10 @@
         <div
           id="aplayer"
           class="aplayer"
-          th:data-id="${music_data.music_id}"
+          th:data-api="|${api}?server=:server&amp;type=:type&amp;id=:id|"
+          th:data-id="${playlistId}"
           list-max-height="20px"
-          data-server="netease"
+          th:data-server="${music_data.music_server == 'tencent' ? 'tencent' : 'netease'}"
           data-type="playlist"
           data-fixed="false"
           data-listfolded="true"

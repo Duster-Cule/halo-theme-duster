@@ -11,13 +11,13 @@ spec:
   author:
     name: Jiewenhuang
     website: 'https://www.jiewen.run'
-  description: Halo 2.0主题 Joe3
+  description: Halo 2.0 主题 Joe3 修改版 by Duster Cule
   logo: 'https://wmimg.com/i/70/2023/08/64d3c41d5bde2.webp'
   homepage: 'https://www.jiewen.run'
   repo: 'https://github.com/jiewenhuang/halo-theme-joe3.0'
   settingName: 'theme-Joe-setting'
   configMapName: 'theme-Joe-configMap'
-  version: '1.5.0'
+  version: '1.6.0'
   requires: '>=2.22.2'
   customTemplates:
     page:

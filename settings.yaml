@@ -1826,11 +1826,31 @@ spec:
               value: []
               children:
                 - $formkit: text
+                  name: music_api
+                  id: music_api
+                  key: music_api
+                  label: Meting API 地址
+                  value: ''
+                  placeholder: 'https://example.com/meting/api'
+                  help: '填写接口地址，不要带问号和查询参数。主题会自动添加平台、歌单类型和 ID。留空时隐藏播放器。'
+                - $formkit: select
+                  name: music_server
+                  id: music_server
+                  key: music_server
+                  label: 音乐平台
+                  value: netease
+                  options:
+                    - value: netease
+                      label: 网易云音乐
+                    - value: tencent
+                      label: QQ 音乐
+                - $formkit: text
                   name: music_id
                   id: music_id
                   key: music_id
-                  label: 歌单ID
-                  help: '为音乐播放器配置歌单ID，大家在网页歌单页直接复制地址栏id参数后面那串数字即可，不填或填错将不会展示播放器（注意：仅支持网易云歌单ID，且不支持私密歌单）'
+                  label: 歌单 ID
+                  help: '仅填写所选平台公开歌单的数字 ID，不要粘贴分享链接。留空时隐藏播放器。'
+                  validation: 'matches:/^[0-9]+$/'
                   value: ''
             - $formkit: group
               name: aside_newreply
